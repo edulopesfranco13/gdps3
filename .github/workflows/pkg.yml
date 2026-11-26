@@ -1,0 +1,15 @@
+name: Compilar PKG
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  pkg:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compilar
+        run: docker run --rm -v "$PWD:/build" -w /build hldtux/ps3dev-sdl2 bash -c "make pkg"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gd-teste-pkg
+          path: "*.pkg"
